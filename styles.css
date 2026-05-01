@@ -82,6 +82,10 @@ body {
   color: var(--x-text);
 }
 
+.nav-link-active {
+  font-weight: 700;
+}
+
 .x-post-btn {
   height: 52px;
   border-radius: 999px;
@@ -100,6 +104,13 @@ body {
 
 .x-post-btn:active {
   transform: translateY(0.5px);
+}
+
+.modal-post-btn {
+  width: auto;
+  min-width: 90px;
+  height: 42px;
+  font-size: 15px;
 }
 
 .x-account-btn {
@@ -277,7 +288,7 @@ body {
   text-decoration: underline;
 }
 
-/* Follow buttons in right rail */
+
 .btn-outline-primary {
   border-color: var(--x-text);
   color: var(--x-text);
@@ -287,6 +298,115 @@ body {
   border-color: var(--x-text);
   color: var(--x-bg);
 }
+
+
+.theme-toggle {
+    border: none;
+    background-color: transparent;
+    color: #0f1419;
+    font-size: 20px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 999px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.theme-toggle:hover {
+    background-color: rgba(29, 155, 240, 0.1);
+    color: #1d9bf0;
+    cursor: pointer;
+}
+
+
+.theme-toggle:active {
+    transform: scale(0.9);
+}
+
+
+body.dark-mode .theme-toggle {
+    color: #e7e9ea;
+}
+
+body.dark-mode .theme-toggle:hover {
+    background-color: rgba(29, 155, 240, 0.2);
+}
+
+
+#theme-icon {
+    transition: transform 0.3s ease;
+}
+
+body.dark-mode #theme-icon {
+    transform: rotate(180deg);
+}
+
+.tweet-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.tweet-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.tweet-modal-content {
+  position: relative;
+  width: min(600px, 100%);
+  background: var(--x-card);
+  color: var(--x-text);
+  border: 1px solid var(--x-border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.tweet-modal-close {
+  background: transparent;
+  border: 0;
+  color: var(--x-text);
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+}
+
+.tweet-modal-close:hover {
+  background: var(--x-hover);
+}
+
+.tweet-input {
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+  border: 1px solid var(--x-border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--x-text);
+  padding: 12px;
+}
+
+.tweet-input:focus {
+  outline: none;
+  border-color: var(--x-blue);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+
+
+
 
 /* Responsive behavior */
 @media (min-width: 1400px) {
@@ -311,8 +431,53 @@ body {
   }
 }
 
-/* Keep feed full-width on phones (Bootstrap already hides rails) */
+
 @media (max-width: 767.98px) {
+  .app-left {
+    max-width: 72px;
+    flex: 0 0 72px;
+  }
+
+  .sidebar {
+    align-items: center;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .x-logo,
+  .theme-toggle,
+  .x-navitem,
+  .x-post-btn {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .x-navitem {
+    width: 52px;
+    height: 52px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .x-navitem i {
+    font-size: 22px;
+  }
+
+  .x-post-btn {
+    width: 52px;
+    height: 52px;
+    padding: 0;
+  }
+
+  .x-account-btn {
+    justify-content: center;
+    padding: 8px 0;
+  }
+
+  .x-account-btn img {
+    margin-right: 0 !important;
+  }
+
   .feed-shell {
     border-left: 0;
     border-right: 0;

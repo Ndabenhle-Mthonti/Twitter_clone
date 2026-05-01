@@ -6,25 +6,31 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="./Assets/twitter.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"> 
     <title>Twitter</title>
 </head>
 <body>
     <div class="container-fluid app-shell">
         <div class="row justify-content-center gx-0">
             <!-- left sidebar -->
-            <div class="col-md-3 d-none d-md-block app-left">
+            <div class="col-2 col-md-3 app-left">
                 <nav class="d-flex flex-column sidebar px-3 py-2">
                     <a href="#" class="x-logo mb-2" aria-label="X">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="30" height="30" fill="currentColor" class="bi bi-twitter-x">
                             <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>
                         </svg>
                     </a>
+
+                    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                         <i class="material-icons" id="theme-icon">dark_mode</i>
+                    </button>
                     
-                    <a href="#" class="x-navitem">
+                    <a href="#" class="x-navitem nav-link-active" id="nav-home">
                         <i class="bi bi-house-door-fill"></i>
                         <span class="d-none d-lg-inline">Home</span>
                     </a>
-                    <a href="#" class="x-navitem">
+                    <a href="#" class="x-navitem" id="nav-explore">
                         <i class="bi bi-search"></i>
                         <span class="d-none d-lg-inline">Explore</span>
                     </a>
@@ -53,7 +59,7 @@
                         <span class="d-none d-lg-inline">More</span>
                     </a>
 
-                    <button class="btn x-post-btn mt-2" type="button">
+                    <button class="btn x-post-btn mt-2" type="button" id="open-post-modal">
                         <span class="d-none d-lg-inline">Post</span>
                         <i class="bi bi-feather d-lg-none"></i>
                     </button>
@@ -61,11 +67,13 @@
                     <button class="btn x-account-btn mt-auto" type="button">
                         <img src="./Assets/EFF.jpg" alt="Account" class="rounded-circle" width="40" height="40">
                         <span class="d-none d-lg-flex flex-column text-start ms-2 me-2">
-                            <strong class="x-account-name">Your Name</strong>
+                            <strong class="x-account-name">Ndabenhle</strong>
                             <span class="x-muted">@yourhandle</span>
                         </span>
                         <i class="bi bi-three-dots d-none d-lg-inline"></i>
                     </button>
+
+                    
                     
                 
                 </nav>
@@ -73,12 +81,13 @@
             </div>
 
             <!-- feed -->
-            <div class="col-12 col-md-6 app-feed">
+            <div class="col-10 col-md-6 app-feed">
                 <div class="feed-shell">
                 <div class="feed-header sticky-top">
-                    <div class="px-3 py-2 fw-bold">Home</div>
+                    <div class="px-3 py-2 fw-bold" id="feed-title">Home</div>
                 </div>
 
+                <div id="home-feed">
                 <div class="tweet-card px-3 py-3">
                     <div class="d-flex align-items-start">
                         <img src="./Assets/EFF.jpg" class="rounded-circle me-2" width="50">
@@ -188,6 +197,42 @@
                     </div>
                 </div>
                 
+                </div>
+
+                <div id="explore-feed" class="d-none">
+                    <div class="tweet-card px-3 py-3">
+                        <div class="w-100">
+                            <small class="x-muted">Trending in South Africa</small>
+                            <h5 class="mb-1 mt-1">#TechJobs</h5>
+                            <p class="mb-0 x-muted">23.4K posts</p>
+                        </div>
+                    </div>
+
+                    <div class="tweet-card px-3 py-3">
+                        <div class="w-100">
+                            <small class="x-muted">Politics · Trending</small>
+                            <h5 class="mb-1 mt-1">#Election2026</h5>
+                            <p class="mb-0 x-muted">11.8K posts</p>
+                        </div>
+                    </div>
+
+                    <div class="tweet-card px-3 py-3">
+                        <div class="w-100">
+                            <small class="x-muted">Sports · Live</small>
+                            <h5 class="mb-1 mt-1">Bafana Bafana</h5>
+                            <p class="mb-0 x-muted">42.1K posts</p>
+                        </div>
+                    </div>
+
+                    <div class="tweet-card px-3 py-3">
+                        <div class="w-100">
+                            <small class="x-muted">Business & finance · Trending</small>
+                            <h5 class="mb-1 mt-1">Rand Strength</h5>
+                            <p class="mb-0 x-muted">7,930 posts</p>
+                        </div>
+                    </div>
+                </div>
+
 
             </div>
             </div>
@@ -291,6 +336,24 @@
 
         </div>
     </div>
+    <div class="tweet-modal d-none" id="tweet-modal" aria-hidden="true">
+        <div class="tweet-modal-backdrop" id="tweet-modal-backdrop"></div>
+        <div class="tweet-modal-content">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Create Post</h5>
+                <button type="button" class="tweet-modal-close" id="close-post-modal" aria-label="Close post modal">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <textarea id="tweet-input" class="tweet-input" placeholder="What's happening?" maxlength="280"></textarea>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <small class="x-muted"><span id="tweet-count">0</span>/280</small>
+                <button type="button" class="btn x-post-btn modal-post-btn" id="submit-post">Post</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 
     
 </body>
