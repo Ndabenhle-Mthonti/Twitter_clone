@@ -439,62 +439,48 @@ body.modal-open {
     right: 0;
     bottom: 0;
     z-index: 1100;
-    max-width: 100%;
-    flex: 0 0 100%;
-    width: 100%;
     min-height: auto;
+    max-width: none;
     background: var(--x-bg);
     border-top: 1px solid var(--x-border);
   }
 
   .sidebar {
-    position: static;
-    top: auto;
-    height: auto;
+    height: 64px;
     min-height: 64px;
+    display: flex;
     flex-direction: row;
+    align-items: center;
     justify-content: space-around;
     align-items: center;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    padding-top: 6px !important;
-    padding-bottom: 6px !important;
-    overflow-x: auto;
-    gap: 2px;
-  }
-
-  .x-navitem {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .x-navitem {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    justify-content: center;
-    padding: 0;
-  }
-
-  .x-navitem i {
-    font-size: 20px;
+    padding: 0 8px !important;
   }
 
   .x-logo,
   .theme-toggle,
   .x-post-btn,
   .x-account-btn {
-    display: none;
+    display: none !important;
   }
 
-  .app-feed {
-    flex: 0 0 100% !important;
-    max-width: 100% !important;
-    padding-bottom: 76px;
+  .x-navitem {
+    width: 46px;
+    height: 46px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 999px;
+  }
+
+  .x-navitem i {
+    font-size: 22px;
   }
 
   .feed-shell {
     border-left: 0;
     border-right: 0;
+  }
+
+  .app-feed {
+    padding-bottom: 72px;
   }
 }
