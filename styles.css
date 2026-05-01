@@ -434,48 +434,63 @@ body.modal-open {
 
 @media (max-width: 767.98px) {
   .app-left {
-    max-width: 72px;
-    flex: 0 0 72px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1100;
+    max-width: 100%;
+    flex: 0 0 100%;
+    width: 100%;
+    min-height: auto;
+    background: var(--x-bg);
+    border-top: 1px solid var(--x-border);
   }
 
   .sidebar {
+    position: static;
+    top: auto;
+    height: auto;
+    min-height: 64px;
+    flex-direction: row;
+    justify-content: space-around;
     align-items: center;
     padding-left: 0 !important;
     padding-right: 0 !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    overflow-x: auto;
+    gap: 2px;
   }
 
-  .x-logo,
-  .theme-toggle,
-  .x-navitem,
-  .x-post-btn {
+  .x-navitem {
     margin-left: auto;
     margin-right: auto;
   }
 
   .x-navitem {
-    width: 52px;
-    height: 52px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
     justify-content: center;
     padding: 0;
   }
 
   .x-navitem i {
-    font-size: 22px;
+    font-size: 20px;
   }
 
-  .x-post-btn {
-    width: 52px;
-    height: 52px;
-    padding: 0;
-  }
-
+  .x-logo,
+  .theme-toggle,
+  .x-post-btn,
   .x-account-btn {
-    justify-content: center;
-    padding: 8px 0;
+    display: none;
   }
 
-  .x-account-btn img {
-    margin-right: 0 !important;
+  .app-feed {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    padding-bottom: 76px;
   }
 
   .feed-shell {
